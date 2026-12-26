@@ -5,7 +5,7 @@ commande par table, calcul de l'addition selon une politique de tarif, suivi du 
 de la commande jusqu'au paiement.
 
 Projet d'examen — POO Avancée & Design Patterns, IT Business School, 1re année Cycle Ingénieur.
-Auteur : [Votre nom]
+Auteur : Mohamed Aziz Elghazel & Mohamed Gara Hilel
 
 ## Périmètre (v1)
 
@@ -68,6 +68,8 @@ Auteur : [Votre nom]
 - **Entorse assumée** : `Commande.changerEtat` est visible dans tout le package (pas privé)
   pour que les états puissent changer l'état courant.
 
+  
+
 
   
 ## Compiler, lancer, tester
@@ -88,3 +90,15 @@ java -cp target/classes restaurant.Main fidelite   # fidélité
   (`PolitiqueTarif`, `Notificateur`) et une horloge injectée.
 - **Tests** : des doublures en lambda, sans vraie console ni vraie horloge.
 
+
+### Diagrammes
+
+![Diagramme de classes](docs/uml.png)
+
+![Cas d'usage](docs/usecases.png)
+
+![Cycle de vie d'une commande](docs/etats.png)
+
+![Séquence du paiement](docs/sequence-paiement.png)
+
+Sources PlantUML : dossier `docs/`.
