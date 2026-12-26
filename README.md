@@ -47,3 +47,24 @@ Auteur : [Votre nom]
 - **Pourquoi** : aucune commande invalide ou à moitié construite ne peut exister.
 - **Ce que ça coûte** : une classe interne et du code en plus par rapport à un simple
   constructeur.
+  
+### 4. State — `EtatCommande` (comportemental)
+
+- **Ce que j'ai fait** : cinq états (`Creee`, `EnPreparation`, `Servie`, `Payee`, `Annulee`).
+  `Commande` délègue `preparer`, `servir`, `payer` et `annuler` à l'état courant. Par défaut
+  toute action est refusée, et chaque état ne redéfinit que ce qu'il autorise.
+- **Pourquoi** : supprimer les `if` sur le statut et rendre les transitions illégales
+  (payer une commande annulée, annuler une commande servie) impossibles par construction.
+- **Ce que ça coûte** : cinq classes pour un petit cycle de vie ; justifié par des règles de
+  transition qui pourront grandir.
+
+## Principes SOLID
+
+- **DIP** : le service dépend d'interfaces injectées par constructeur.
+- **OCP** : nouvelle règle de prix = nouvelle classe `PolitiqueTarif`.
+- **SRP** : le calcul des prix, le cycle de vie, la notification et l'orchestration sont dans
+  des classes séparées.
+- **Entorse assumée** : `Commande.changerEtat` est visible dans tout le package (pas privé)
+  pour que les états puissent changer l'état courant.
+
+  
