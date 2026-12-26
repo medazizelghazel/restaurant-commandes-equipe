@@ -19,3 +19,31 @@ Auteur : [Votre nom]
 - JDK 25
 - Maven 3.9+
 - JUnit 5 (téléchargé automatiquement par Maven)
+
+## Fiches des patterns
+
+### 1. Composite — `ElementCarte`, `Plat`, `Menu` (structurel)
+
+- **Ce que j'ai fait** : `Plat` (feuille) et `Menu` (composite) implémentent `ElementCarte`.
+  Un menu peut contenir des plats ou d'autres menus, et `prix()` se calcule récursivement.
+- **Pourquoi** : le restaurant propose des formules composées. Le client appelle `prix()`
+  de la même façon pour un plat ou un menu, sans `instanceof`.
+- **Ce que ça coûte** : une interface et une hiérarchie en plus ; les prix sont des `double`
+  (suffisant ici, `BigDecimal` serait plus rigoureux pour de l'argent).
+
+### 2. Strategy — `PolitiqueTarif` (comportemental)
+
+- **Ce que j'ai fait** : `TarifNormal`, `TarifHappyHour` (-20 % de 17h à 19h) et
+  `TarifFidelite` (-10 %) implémentent `PolitiqueTarif`.
+- **Pourquoi** : les règles de prix changent souvent. Une nouvelle règle est une nouvelle
+  classe, sans modifier l'existant (principe ouvert/fermé).
+- **Ce que ça coûte** : plusieurs petites classes pour des règles simples.
+
+### 3. Builder — `Commande.Builder` (créationnel)
+
+- **Ce que j'ai fait** : `Commande` a un constructeur privé et ne se crée que par
+  `Commande.Builder`. La validation (table > 0, au moins un article) est dans `build()`,
+  et la liste d'articles livrée est immuable.
+- **Pourquoi** : aucune commande invalide ou à moitié construite ne peut exister.
+- **Ce que ça coûte** : une classe interne et du code en plus par rapport à un simple
+  constructeur.
