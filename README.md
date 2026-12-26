@@ -47,6 +47,7 @@ Auteur : [Votre nom]
 - **Pourquoi** : aucune commande invalide ou à moitié construite ne peut exister.
 - **Ce que ça coûte** : une classe interne et du code en plus par rapport à un simple
   constructeur.
+
   
 ### 4. State — `EtatCommande` (comportemental)
 
@@ -67,4 +68,23 @@ Auteur : [Votre nom]
 - **Entorse assumée** : `Commande.changerEtat` est visible dans tout le package (pas privé)
   pour que les états puissent changer l'état courant.
 
+
   
+## Compiler, lancer, tester
+
+```bash
+mvn compile
+mvn test
+java -cp target/classes restaurant.Main            # tarif normal
+java -cp target/classes restaurant.Main happy      # happy hour
+java -cp target/classes restaurant.Main fidelite   # fidélité
+```
+
+## Architecture
+
+- **`Main`** : seul endroit qui fait les `new` des implémentations ; il choisit la politique
+  de tarif et injecte les dépendances par constructeur.
+- **`CommandeService`** : cœur métier, il ne connaît que des interfaces
+  (`PolitiqueTarif`, `Notificateur`) et une horloge injectée.
+- **Tests** : des doublures en lambda, sans vraie console ni vraie horloge.
+
